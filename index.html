@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AhmeD'z Ariyan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #08080c;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120, 119, 198, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(124, 58, 237, 0.12), transparent),
+                radial-gradient(ellipse 50% 30% at 10% 80%, rgba(236, 72, 153, 0.08), transparent);
+        }
+
+        .bg-noise {
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .card {
+            background: linear-gradient(165deg, rgba(28, 28, 40, 0.95) 0%, rgba(15, 15, 22, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 28px;
+            padding: 45px 40px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.03),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            padding: 4px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b);
+            -webkit-background-clip: padding-box;
+            background-clip: padding-box;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #0f0f16;
+            background: #1a1a2e;
+        }
+
+        .name {
+            font-size: 38px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .info-item:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-icon {
+            font-size: 20px;
+            width: 35px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: #71717a;
+            width: 85px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #e4e4e7;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .section-title {
+            font-size: 11px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 14px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .contact-btn .icon {
+            font-size: 18px;
+        }
+
+        .telegram { background: rgba(0, 136, 204, 0.1); color: #38bdf8; border: 1px solid rgba(0, 136, 204, 0.15); }
+        .telegram:hover { background: rgba(0, 136, 204, 0.2); box-shadow: 0 10px 30px rgba(0, 136, 204, 0.2); }
+
+        .whatsapp { background: rgba(34, 197, 94, 0.1); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.15); }
+        .whatsapp:hover { background: rgba(34, 197, 94, 0.2); box-shadow: 0 10px 30px rgba(34, 197, 94, 0.2); }
+
+        .facebook { background: rgba(59, 130, 246, 0.1); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.15); }
+        .facebook:hover { background: rgba(59, 130, 246, 0.2); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2); }
+
+        .fbpage { background: rgba(59, 130, 246, 0.08); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.1); }
+        .fbpage:hover { background: rgba(59, 130, 246, 0.15); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15); }
+
+        .instagram { background: rgba(236, 72, 153, 0.1); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.15); }
+        .instagram:hover { background: rgba(236, 72, 153, 0.2); box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2); }
+
+        .tiktok { background: rgba(255, 255, 255, 0.06); color: #e4e4e7; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .tiktok:hover { background: rgba(255, 255, 255, 0.12); box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1); }
+
+        .email { background: rgba(245, 158, 11, 0.1); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.15); }
+        .email:hover { background: rgba(245, 158, 11, 0.2); box-shadow: 0 10px 30px rgba(245, 158, 11, 0.2); }
+
+        .phone { background: rgba(16, 185, 129, 0.1); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.15); }
+        .phone:hover { background: rgba(16, 185, 129, 0.2); box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2); }
+
+        .footer {
+            margin-top: 28px;
+            font-size: 12px;
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        @media (max-width: 420px) {
+            .card { padding: 35px 26px; }
+            .name { font-size: 28px; }
+            .contact-btn { padding: 14px 12px; font-size: 12px; }
+            .info-label { width: 75px; font-size: 12px; }
+            .info-value { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="bg-noise"></div>
+
+    <div class="card">
+        <div class="avatar">
+            <img src="https://lh3.googleusercontent.com/d/17JF4fgmVNhyP_X9nbAoV161KeVnpvVZw" alt="AhmeD'z Ariyan">
+        </div>
+
+        <h1 class="name">AhmeD'z Ariyan🧃✨</h1>
+
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-icon">🎂</span>
+                <span class="info-label">Birthday</span>
+                <span class="info-value">16 May 2010</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📅</span>
+                <span class="info-label">Age</span>
+                <span class="info-value">15 Years</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">💖</span>
+                <span class="info-label">Status</span>
+                <span class="info-value">Single</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📍</span>
+                <span class="info-label">Location</span>
+                <span class="info-value">Tongi, Gazipur 🇧🇩</span>
+            </div>
+        </div>
+
+        <p class="section-title">Get In Touch</p>
+        
+        <div class="contact-grid">
+            <a href="https://t.me/itz_ahmedz_ariyan" class="contact-btn telegram" target="_blank">
+                <span class="icon">✈️</span>
+                <span>Telegram</span>
+            </a>
+            <a href="https://wa.me/8801760904051" class="contact-btn whatsapp" target="_blank">
+                <span class="icon">💬</span>
+                <span>WhatsApp</span>
+            </a>
+            <a href="https://www.facebook.com/finalfightr99" class="contact-btn facebook" target="_blank">
+                <span class="icon">📘</span>
+                <span>Facebook</span>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61560694367545" class="contact-btn fbpage" target="_blank">
+                <span class="icon">📄</span>
+                <span>FB Page</span>
+            </a>
+            <a href="https://www.instagram.com/itz_ahmedz_ariyan?igsh=MTJod3lraGN3aXdlbA==" class="contact-btn instagram" target="_blank">
+                <span class="icon">📸</span>
+                <span>Instagram</span>
+            </a>
+            <a href="https://www.tiktok.com/@itz_ahmedz_ariyan?_r=1&_t=ZS-944VoF6RhBI" class="contact-btn tiktok" target="_blank">
+                <span class="icon">🎵</span>
+                <span>TikTok</span>
+            </a>
+            <a href="mailto:finalfightr99@gmail.com" class="contact-btn email" target="_blank">
+                <span class="icon">📧</span>
+                <span>Email</span>
+            </a>
+            <a href="tel:+8801760904051" class="contact-btn phone" target="_blank">
+                <span class="icon">📞</span>
+                <span>Call Me</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 AhmeD'z Ariyan ❤️</p>
+        </div>
+    </div>
+</body>
+</html>
